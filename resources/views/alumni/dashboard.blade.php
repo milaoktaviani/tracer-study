@@ -12,7 +12,8 @@
 
     <div x-data="{ 
             darkMode: localStorage.getItem('alumni-theme') === 'dark',
-            mobileSidebarOpen: false 
+            mobileSidebarOpen: false,
+            openLogoutModal: false 
          }" 
          x-init="$watch('darkMode', val => localStorage.setItem('alumni-theme', val ? 'dark' : 'light'))"
          :style="darkMode ? 'background-color: #0f172a; color: #f1f5f9;' : 'background-color: #f8fafc; color: #334155;'"
@@ -111,7 +112,7 @@
                                 </div>
                             </button>
 
-                            <div x-data="{ openLogoutModal: false }" class="pt-2">
+                            <div class="pt-2">
                                 <button type="button" 
                                         @click="openLogoutModal = true" 
                                         class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/20 transition-all duration-200 text-left">
@@ -120,59 +121,6 @@
                                     </svg>
                                     <span>Keluar / Logout</span>
                                 </button>
-                            
-                                <div x-show="openLogoutModal" 
-                                     class="fixed inset-0 z-[99] flex items-center justify-center p-4 overflow-x-hidden overflow-y-auto"
-                                     x-cloak>
-                                    
-                                    <div x-show="openLogoutModal" 
-                                         @click="openLogoutModal = false"
-                                         x-transition:enter="transition ease-out duration-300"
-                                         x-transition:enter-start="opacity-0"
-                                         x-transition:enter-end="opacity-100"
-                                         x-transition:leave="transition ease-in duration-200"
-                                         x-transition:leave-start="opacity-100"
-                                         x-transition:leave-end="opacity-0"
-                                         class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
-                            
-                                    <div x-show="openLogoutModal"
-                                         x-transition:enter="transition ease-out duration-300"
-                                         x-transition:enter-start="opacity-0 scale-95 translateY(20px)"
-                                         x-transition:enter-end="opacity-100 scale-100 translateY(0)"
-                                         x-transition:leave="transition ease-in duration-200"
-                                         x-transition:leave-start="opacity-100 scale-100 translateY(0)"
-                                         x-transition:leave-end="opacity-0 scale-95 translateY(20px)"
-                                         :style="darkMode ? 'background-color: #1e293b; border-color: #334155;' : 'background-color: #ffffff; border-color: #e2e8f0;'"
-                                         class="relative w-full max-w-md p-6 rounded-2xl shadow-2xl border text-center z-10 transition-all duration-300">
-                                        
-                                        <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-rose-100 dark:bg-rose-950/40 text-rose-600 mb-4">
-                                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                                            </svg>
-                                        </div>
-                            
-                                        <h3 :style="darkMode ? 'color: #f8fafc;' : 'color: #1e293b;'" class="text-base font-black tracking-tight mb-1">Konfirmasi Keluar</h3>
-                                        <p class="text-xs text-slate-400 dark:text-slate-500 leading-relaxed mb-6">
-                                            Apakah Anda yakin ingin keluar dari sistem? Anda harus memasukkan NIS dan password kembali untuk masuk.
-                                        </p>
-                            
-                                        <div class="flex items-center justify-center gap-3 w-full">
-                                            <button type="button" 
-                                                    @click="openLogoutModal = false"
-                                                    class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition border border-slate-200 dark:border-slate-700">
-                                                Batal
-                                            </button>
-                            
-                                            <form method="POST" action="{{ route('logout') }}" class="w-full">
-                                                @csrf
-                                                <button type="submit" 
-                                                        class="w-full bg-rose-600 hover:bg-rose-700 text-white py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-md shadow-rose-100 dark:shadow-none">
-                                                    Ya, Keluar
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </nav>
                     </div>
@@ -289,6 +237,47 @@
                 
             </div>
         </div>
+
+        <!-- Modal Logout -->
+        <div x-show="openLogoutModal"
+             x-cloak
+             class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 px-4"
+             style="display: none;">
+
+            <div class="relative w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-2xl border border-slate-200">
+                <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-rose-100 text-rose-600">
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+
+                <h3 class="mb-2 text-lg font-black text-slate-900">
+                    Konfirmasi Keluar
+                </h3>
+
+                <p class="mb-6 text-sm leading-relaxed text-slate-500">
+                    Apakah Anda yakin ingin keluar dari sistem? Anda harus memasukkan username dan password kembali untuk masuk.
+                </p>
+
+                <div class="flex gap-3">
+                    <button type="button"
+                            @click="openLogoutModal = false"
+                            class="w-1/2 rounded-xl bg-slate-100 py-3 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-200">
+                        Batal
+                    </button>
+
+                    <form method="POST" action="{{ route('logout') }}" class="w-1/2">
+                        @csrf
+                        <button type="submit"
+                                class="w-full rounded-xl bg-rose-600 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-rose-700">
+                            Ya, Keluar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <style>
