@@ -18,7 +18,7 @@
                 </h2>
 
                 <p class="text-sm text-blue-100 mt-2">
-                    Perbarui kontak, alamat domisili, dan password akun alumni.
+                    Perbarui tanggal lahir, kontak, alamat domisili, dan password akun alumni.
                 </p>
             </div>
 
@@ -69,13 +69,29 @@
                     </div>
                 </div>
 
-                <!-- KONTAK -->
+                <!-- DATA PROFIL -->
                 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 md:p-6">
-                    <h3 class="text-sm font-black text-slate-900 mb-5">
-                        Informasi Kontak
+                    <h3 class="text-sm font-black text-slate-900 mb-1">
+                        Informasi Profil
                     </h3>
+                    <p class="text-xs text-slate-400 mb-5">
+                        Lengkapi data berikut agar informasi alumni lebih akurat.
+                    </p>
 
                     <div class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">
+                                Tanggal Lahir
+                            </label>
+                            <input type="date"
+                                   name="tgl_lahir"
+                                   value="{{ old('tgl_lahir', $alumni->tgl_lahir) }}"
+                                   class="w-full rounded-2xl border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium focus:border-blue-500 focus:ring-blue-500 @error('tgl_lahir') border-red-500 @enderror">
+                            <p class="text-[11px] text-slate-400 mt-2">
+                                Jika tanggal lahir masih default, silakan ubah sesuai tanggal lahir asli.
+                            </p>
+                        </div>
+
                         <div>
                             <label class="block text-sm font-bold text-slate-700 mb-2">
                                 Nomor Handphone/WhatsApp
@@ -103,7 +119,7 @@
                         Ganti Password
                     </h3>
                     <p class="text-xs text-slate-400 mb-5">
-                        Kosongkan bagian ini kalau tidak ingin mengganti password. Jangan diisi asal, nanti ribet sendiri.
+                        Kosongkan bagian ini kalau tidak ingin mengganti password.
                     </p>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">

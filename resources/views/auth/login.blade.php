@@ -50,7 +50,7 @@
                         <label
                             for="username"
                             class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-                            Username / NIS
+                            Username / NISN
                         </label>
 
                         <input
@@ -59,7 +59,7 @@
                             name="username"
                             value="{{ old('username') }}"
                             class="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none"
-                            placeholder="Masukkan Username atau NIS"
+                            placeholder="Masukkan Username atau NISN"
                             required
                             autofocus>
 
@@ -98,7 +98,7 @@
                         Perlu bantuan login?
 
                         <a
-                            href="https://wa.me/6281234567890?text=Halo%20Admin,%20saya%20alumni%20SMK%20Al-Hadi%20butuh%20bantuan%20akses%20login%20Tracer%20Study."
+                            href="https://wa.me/6283842707550?text=Halo%20Admin,%20saya%20alumni%20SMK%20Al-Hadi%20butuh%20bantuan%20akses%20login%20Tracer%20Study."
                             target="_blank"
                             class="text-blue-600 font-bold hover:underline">
 

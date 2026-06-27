@@ -15,8 +15,8 @@ class ProfileController extends Controller
      */
     public function edit()
     {
-        // Mengambil data profil alumni yang sedang login (relasi dari User)
         $alumni = Auth::user()->alumni;
+
         return view('alumni.profile-edit', compact('alumni'));
     }
 
@@ -24,32 +24,33 @@ class ProfileController extends Controller
      * Memproses pembaruan data profil dan password.
      */
     public function update(Request $request)
-{
-    /** @var \App\Models\User $user */
-    $user = Auth::user();
-    $alumni = $user->alumni;
+    {
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+        $alumni = $user->alumni;
 
-    $request->validate([
-        'no_hp'   => 'required|max:15',
-        'alamat'  => 'required',
-        'password' => ['nullable', 'confirmed', Password::defaults()],
-    ]);
+        $request->validate([
+            'tgl_lahir' => 'required|date',
+            'no_hp' => 'required|max:15',
+            'alamat' => 'required',
+            'password' => ['nullable', 'confirmed', Password::defaults()],
+        ]);
 
-    // Update data alumni
-    $alumni->update([
-        'no_hp'  => $request->no_hp,
-        'alamat' => $request->alamat,
-    ]);
+        $alumni->update([
+            'tgl_lahir' => $request->tgl_lahir,
+            'no_hp' => $request->no_hp,
+            'alamat' => $request->alamat,
+        ]);
 
-    // Logika pesan dinamis
-    $pesan = "Profil berhasil diperbarui!";
+        $pesan = 'Profil berhasil diperbarui!';
 
-    if ($request->filled('password')) {
-        $user->password = Hash::make($request->password);
-        $user->save();
-        $pesan = "Profil dan password berhasil diperbarui!";
+        if ($request->filled('password')) {
+            $user->password = Hash::make($request->password);
+            $user->save();
+
+            $pesan = 'Profil dan password berhasil diperbarui!';
+        }
+
+        return redirect()->route('alumni.dashboard')->with('success', $pesan);
     }
-
-    return redirect()->route('alumni.dashboard')->with('success', $pesan);
-}
 }

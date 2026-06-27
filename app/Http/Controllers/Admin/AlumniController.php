@@ -14,22 +14,21 @@ class AlumniController extends Controller
      * Menampilkan daftar alumni dengan fitur Search dan Pagination.
      */
     public function index(Request $request)
-    {
-        // Ambil kata kunci dari input 'search' di URL
-        $search = $request->input('search');
+{
+    $search = $request->input('search');
 
-        // Query data alumni dengan relasi jurusan
-        $alumni = Alumni::with('jurusan')
-            ->when($search, function ($query, $search) {
-                return $query->where('nama', 'like', "%{$search}%")
-                             ->orWhere('nis', 'like', "%{$search}%");
-            })
-            ->latest() 
-            ->paginate(10);
+    $alumni = Alumni::with('jurusan')
+        ->when($search, function ($query, $search) {
+            return $query->where(function ($q) use ($search) {
+                $q->where('nama', 'like', "%{$search}%")
+                  ->orWhere('nis', 'like', "%{$search}%");
+            });
+        })
+        ->orderBy('id', 'asc')
+        ->paginate(10);
 
-        // DISESUAIKAN: Mengarah ke folder views/alumni/index.blade.php sesuai struktur file lu
-        return view('alumni.index', compact('alumni', 'search'));
-    }
+    return view('alumni.index', compact('alumni', 'search'));
+}
 
     /**
      * TAMPILAN FORM: Menampilkan halaman formulir tambah alumni
