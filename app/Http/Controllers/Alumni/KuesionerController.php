@@ -102,7 +102,7 @@ class KuesionerController extends Controller
             $kesesuaian = $request->b_kesesuaian;
 
             // Konversi Masa Tunggu Kerja ($X_1)
-            if ($masa_tunggu == '<= 3 bulan') $v_masa_tunggu = 1;
+            if ($masa_tunggu == '<= 3_bulan') $v_masa_tunggu = 1;
             elseif ($masa_tunggu == '3-6 bulan') $v_masa_tunggu = 2;
             else $v_masa_tunggu = 3; // > 6 bulan
 
@@ -118,7 +118,7 @@ class KuesionerController extends Controller
             $kesesuaian = $request->w_kesesuaian;
 
             // Konversi Masa Tunggu Wirausaha ($X_1)
-            if ($masa_tunggu == '<= 3 bulan') $v_masa_tunggu = 1;
+            if ($masa_tunggu == '<= 3_bulan') $v_masa_tunggu = 1;
             elseif ($masa_tunggu == '3-6 bulan') $v_masa_tunggu = 2;
             else $v_masa_tunggu = 3;
 

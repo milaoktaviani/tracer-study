@@ -19,7 +19,9 @@ class KuesionerDetail extends Model
         'kesesuaian',
         'v_kesesuaian',
         'nama_univ_faktor',
-        'prodi_jenjang'
+        'prodi_jenjang',
+        'v_status',
+        'cluster',
     ];
 
     // Relasi balik ke Kuesioner (Induk)
