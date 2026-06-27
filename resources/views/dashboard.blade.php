@@ -289,7 +289,7 @@ class="fixed md:static inset-y-0 left-0 z-50 w-72 bg-gradient-to-b from-[#0B1B3A
 
                 <div class="xl:col-span-1 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
                     <h4 class="text-lg font-black text-slate-900 dark:text-white mb-1">Aksi Cepat</h4>
-                    <p class="text-sm text-slate-400 font-semibold mb-5">Biar admin gak klik muter-muter kayak NPC.</p>
+                    <p class="text-sm text-slate-400 font-semibold mb-5">Akses cepat ke fitur yang sering digunakan admin</p>
 
                     <div class="space-y-3">
                         <a href="{{ route('admin.alumni.index') }}"
