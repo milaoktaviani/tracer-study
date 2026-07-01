@@ -84,7 +84,7 @@ class="fixed md:static inset-y-0 left-0 z-50 w-72 bg-gradient-to-b from-[#0B1B3A
          Hasil Kuesioner
      </a>
 
-     <a href="{{ route('admin.master-kuesioner.create') }}"
+    {{-- <a href="{{ route('admin.master-kuesioner.create') }}"
         class="flex items-center gap-3 px-4 py-3 rounded-2xl font-bold transition
         {{ request()->routeIs('admin.master-kuesioner.*') 
              ? 'bg-white text-blue-700 shadow-lg shadow-blue-950/20' 
@@ -94,7 +94,7 @@ class="fixed md:static inset-y-0 left-0 z-50 w-72 bg-gradient-to-b from-[#0B1B3A
                    d="M12 6v6l4 2M5 4h14v16H5z"/>
          </svg>
          Master Kuesioner
-     </a>
+     </a>--}}
  </nav>
 </div>
 
@@ -302,10 +302,10 @@ class="fixed md:static inset-y-0 left-0 z-50 w-72 bg-gradient-to-b from-[#0B1B3A
                             Lihat Hasil Kuesioner
                         </a>
 
-                        <a href="{{ route('admin.master-kuesioner.create') }}"
+                        {{-- <a href="{{ route('admin.master-kuesioner.create') }}"
                            class="block w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white font-black text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition">
                             Atur Master Kuesioner
-                        </a>
+                        </a>--}}
                     </div>
                 </div>
 
