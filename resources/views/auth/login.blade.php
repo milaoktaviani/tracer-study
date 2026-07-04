@@ -50,7 +50,7 @@
                         <label
                             for="username"
                             class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-                            Username / NISN
+                            Username / NIS
                         </label>
 
                         <input
@@ -59,7 +59,7 @@
                             name="username"
                             value="{{ old('username') }}"
                             class="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none"
-                            placeholder="Masukkan Username atau NISN"
+                            placeholder="Masukkan Username atau NIS"
                             required
                             autofocus>
 
