@@ -31,7 +31,9 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     // Manajemen Alumni (CRUD oleh Admin)
     Route::get('/alumni', [AlumniController::class, 'index'])->name('alumni.index');
     Route::get('/alumni/create', [AlumniController::class, 'create'])->name('alumni.create'); 
-    Route::post('/alumni', [AlumniController::class, 'store'])->name('alumni.store');          
+    Route::post('/alumni', [AlumniController::class, 'store'])->name('alumni.store');   
+    Route::get('/alumni/tahun/{tahun}', [AlumniController::class, 'detailTahun'])
+    ->name('alumni.tahun');       
     Route::get('/alumni/{id}', [AlumniController::class, 'show'])->name('alumni.show');        
     
     // --- TAMBAHAN ROUTE EDIT & UPDATE ALUMNI ---

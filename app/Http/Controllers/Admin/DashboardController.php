@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Alumni;
 use App\Models\User;
 use App\Models\Kuesioner; // Wajib di-import agar model Kuesioner bisa dibaca
 use Illuminate\Http\Request;
@@ -16,6 +17,13 @@ class DashboardController extends Controller
         
         // 2. Hitung jumlah responden asli dari data kuesioner yang sudah selesai diisi
         $totalResponden = Kuesioner::where('is_selesai', true)->count(); 
+
+        // ini buat munculin jml alumni per taun
+        $tahunLulus = Alumni::select('tahun_lulus')
+    ->selectRaw('COUNT(*) as total')
+    ->groupBy('tahun_lulus')
+    ->orderBy('tahun_lulus', 'desc')
+    ->get();
 
         // ==================== FIX QUERY GRAFIK STATUS ALUMNI ====================
         // Kita sesuaikan nama kolom menjadi 'status_alumni' dan value sesuai isi phpMyAdmin lu
@@ -32,7 +40,8 @@ class DashboardController extends Controller
             'statusBekerja',
             'statusWirausaha',
             'statusStudi',
-            'statusBelumKerja'
+            'statusBelumKerja',
+            'tahunLulus'
         ));
     }
 }

@@ -159,6 +159,16 @@ class AlumniController extends Controller
                          ->with('success', 'Data alumni berhasil diperbarui di database!');
     }
 
+    //ini detail alumni per taun
+    public function detailTahun($tahun)
+{
+    $alumni = Alumni::with('jurusan')
+        ->where('tahun_lulus', $tahun)
+        ->get();
+
+    return view('alumni.detail-tahun', compact('alumni', 'tahun'));
+}
+
     /**
      * Menghapus data alumni sekaligus membersihkan akun login terkait
      */

@@ -337,6 +337,46 @@ class="fixed md:static inset-y-0 left-0 z-50 w-72 bg-gradient-to-b from-[#0B1B3A
                 </div>
 
             </section>
+            <section class="mt-6">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            
+                    <h4 class="text-lg font-black text-slate-900 dark:text-white mb-1">
+                        Data Alumni Berdasarkan Tahun Lulus
+                    </h4>
+            
+                    <p class="text-sm text-slate-400 font-semibold mb-5">
+                        Informasi jumlah alumni berdasarkan tahun kelulusan.
+                    </p>
+            
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-3">Tahun Lulus</th>
+                                    <th class="text-left py-3">Jumlah Alumni</th>
+                                    <th class="text-left py-3">Detail</th>
+                                </tr>
+                            </thead>
+            
+                            <tbody>
+                                @foreach($tahunLulus as $tahun)
+                                <tr class="border-b">
+                                    <td class="py-3">{{ $tahun->tahun_lulus }}</td>
+                                    <td class="py-3">{{ $tahun->total }}</td>
+                                    <td>
+                                        <a href="{{ route('admin.alumni.tahun', $tahun->tahun_lulus) }}"
+                                           class="text-blue-600 font-bold">
+                                           Detail
+                                        </a>
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+            
+                </div>
+            </section>
         </main>
     </div>
 
